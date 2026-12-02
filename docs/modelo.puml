@@ -1,0 +1,116 @@
+@startuml
+title CoopeTica R.L.
+- Diagrama de clases
+skinparam classAttributeIconSize 0
+package coopetica.modelo {
+class Sucursal {
+- codigo : String
+- nombre : String
++ getCodigo() : String
++ getNombre() : String
++ setNombre(nombre : String) : void
++ toString() : String
++ equals(otro : Object) : boolean
+}
+class Asociado {
+- cedula : String
+- numeroAsociado : String
+- nombre : String
+- saldoAportes : double
++ depositarAporte(monto : double) : void
++ retirarAporte(monto : double) : boolean
++ agregarCuenta(c : Cuenta) : void
++ toString() : String
++ equals(otro : Object) : boolean
+}
+abstract class Cuenta {
+- numero : String
+- cedulaAsociado : String
+- saldo : double
+# setSaldo(saldo : double) : void
++ depositar(monto : double) : void
++ {abstract} retirar(monto : double) : boolean
++ {abstract} getTipo() : String
++ toString() : String
++ equals(otro : Object) : boolean
+}
+class CuentaAhorro {
+- tasaInteres : double
++ retirar(monto : double) : boolean
++ getTipo() : String
+}
+class CuentaCorriente {
+- limiteSobregiro : double
++ retirar(monto : double) : boolean
++ getTipo() : String
+}
+class Prestamo {
+- id : String
+- monto : double
+- plazoMeses : int
+- fechaSolicitud : LocalDate
+- estado : String
++ pagarCuota(numero : int) : boolean
++ cuotasPendientes() : int
++ anular() : void
++ toString() : String
+}
+class Cuota {
+- numero : int
+- monto : double
+- fechaVencimiento : LocalDate
+- pagada : boolean
++ marcarPagada() : void
++ toString() : String
+}
+}
+package coopetica.logica {
+interface PoliticaInteres {
++ calcularTotal(monto : double, plazoMeses : int) : double
++ getNombre() : String
+}
+class InteresSimple
+class InteresPromocion
+class AsociadoServicio
+class CuentaServicio
+class PrestamoServicio {
++ setPolitica(p : PoliticaInteres) : void
++ solicitar(cedula : String, monto : String, plazo : String) : String
++ tienePrestamoActivo(a : Asociado) : boolean
+}
+class GeneradorReportes
+}
+package coopetica.datos {
+class GestorArchivos <<Singleton>> {
+- {static} instancia : GestorArchivos
+- GestorArchivos()
++ {static} getInstancia() : GestorArchivos
++ prepararArchivos() : void
+}
+}
+' Generalización (herencia)
+Cuenta <|-- CuentaAhorro
+Cuenta <|-- CuentaCorriente
+' Realización de la interfaz (Estrategia)
+PoliticaInteres <|.. InteresSimple
+PoliticaInteres <|.. InteresPromocion
+' Asociación: cada asociado pertenece a exactamente una sucursal
+Asociado "0..*"--> "1" Sucursal : pertenece a
+' Agregación: el asociado agrupa cuentas que existen por sí mismas
+Asociado "1" o--"0..*" Cuenta : tiene
+' Composición: las cuotas no existen fuera de su préstamo
+Prestamo "1" *--"1..*" Cuota : genera
+' Asociación con multiplicidad: máximo un préstamo ACTIVO por asociado
+Prestamo "0..*"--> "1" Asociado : solicitado por
+note on link : regla: máximo 1 préstamo ACTIVO por asociado
+' Servicios
+PrestamoServicio --> "1" PoliticaInteres : usa
+PrestamoServicio --> AsociadoServicio
+CuentaServicio --> AsociadoServicio
+' Dependencias (uso temporal, por parámetro)
+GeneradorReportes ..> Asociado
+GeneradorReportes ..> Prestamo
+AsociadoServicio ..> GestorArchivos
+PrestamoServicio ..> GestorArchivos
+@enduml
+
