@@ -1,6 +1,5 @@
 @startuml
-title CoopeTica R.L.
-- Diagrama de clases
+title CoopeTica R.L. - Diagrama de clases
 skinparam classAttributeIconSize 0
 package coopetica.modelo {
 class Sucursal {
