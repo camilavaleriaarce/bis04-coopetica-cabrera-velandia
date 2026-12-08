@@ -13,9 +13,13 @@ import javax.swing.*;
  */
 public class VentanaSucursales extends JFrame {
 
+    /** Servicio con las reglas de sucursales, asociados y aportes. */
     private final AsociadoServicio servicio;
+    /** Campo para el código de la sucursal. */
     private final JTextField txtCodigo = new JTextField(10);
+    /** Campo para el nombre. */
     private final JTextField txtNombre = new JTextField(15);
+    /** Área donde se muestran los resultados. */
     private final JTextArea area = new JTextArea(10, 35);
 
     /**

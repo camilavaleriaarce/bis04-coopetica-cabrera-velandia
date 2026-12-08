@@ -147,6 +147,14 @@ public class GestorArchivos {
         return lista;
     }
 
+    /**
+     * Busca la sucursal con ese código dentro de la lista.
+     *
+     * @param sucursales lista donde se busca
+     * @param codigo código de la sucursal
+     * @return la sucursal encontrada
+     * @throws IOException si no existe una sucursal con ese código
+     */
     private Sucursal buscarSucursal(ArrayList<Sucursal> sucursales, String codigo) throws IOException {
         for (Sucursal s : sucursales) {
             if (s.getCodigo().equals(codigo)) {

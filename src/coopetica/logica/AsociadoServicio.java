@@ -11,8 +11,14 @@ import java.util.ArrayList;
  * @author Camila
  */
 public class AsociadoServicio {
+    /** Sucursales registradas en el sistema. */
     private ArrayList<Sucursal> sucursales = new ArrayList<>();
+    /** Asociados registrados en el sistema. */
     private ArrayList<Asociado> asociados = new ArrayList<>();
+
+    /** Crea el servicio con las listas vacías. Para traer los datos guardados se llama a cargar(). */
+    public AsociadoServicio() {
+    }
     /**
      * Carga sucursales y asociados desde los archivos.
      *
@@ -71,6 +77,9 @@ public class AsociadoServicio {
         } catch (NumberFormatException e) {
             return "El saldo debe ser un número.";
         }
+        if (Double.isNaN(saldo) || Double.isInfinite(saldo)) {
+            return "El saldo debe ser un número.";
+        }
         try {
             Asociado nuevo = new Asociado(cedula, numero, nombre, sucursal, saldo);
             if (asociados.contains(nuevo)) {    // equals compara por cédula
@@ -115,6 +124,9 @@ public class AsociadoServicio {
         } catch (NumberFormatException e) {
             return "El monto debe ser un número.";
         }
+        if (Double.isNaN(monto) || Double.isInfinite(monto)) {
+            return "El monto debe ser un número.";
+        }
         try {
             if (esDeposito) {
                 a.depositarAporte(monto);
@@ -126,8 +138,16 @@ public class AsociadoServicio {
             return e.getMessage();
         }
     }
-    /** @return copia de la lista de sucursales */
+    /**
+     * Devuelve las sucursales registradas.
+     *
+     * @return copia de la lista de sucursales
+     */
     public ArrayList<Sucursal> getSucursales() { return new ArrayList<>(sucursales); }
-    /** @return la lista de asociados (la usan los otros servicios) */
+    /**
+     * Devuelve los asociados registrados.
+     *
+     * @return la lista de asociados (la usan los otros servicios)
+     */
     public ArrayList<Asociado> getAsociados() { return asociados; }
 }

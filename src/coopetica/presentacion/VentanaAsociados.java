@@ -14,15 +14,24 @@ import javax.swing.*;
  */
 public class VentanaAsociados extends JFrame {
 
+    /** Servicio con las reglas de sucursales, asociados y aportes. */
     private final AsociadoServicio servicio;
+    /** Campo para la cédula. */
     private final JTextField txtCedula = new JTextField(12);
+    /** Campo para el número de asociado. */
     private final JTextField txtNumero = new JTextField(12);
+    /** Campo para el nombre. */
     private final JTextField txtNombre = new JTextField(12);
+    /** Campo para el aporte inicial. */
     private final JTextField txtSaldo = new JTextField("0", 12);
+    /** Lista desplegable con las sucursales. */
     private final JComboBox<Sucursal> cboSucursal = new JComboBox<>();
+    /** Área donde se muestran los resultados. */
     private final JTextArea area = new JTextArea(12, 45);
 
     /**
+     * Construye la ventana de asociados con su formulario y sus botones.
+     *
      * @param servicio servicio que guarda las reglas de asociados
      */
     public VentanaAsociados(AsociadoServicio servicio) {

@@ -12,9 +12,13 @@ import javax.swing.*;
  */
 public class VentanaAportes extends JFrame {
 
+    /** Servicio con las reglas de sucursales, asociados y aportes. */
     private final AsociadoServicio servicio;
+    /** Campo para la cédula. */
     private final JTextField txtCedula = new JTextField(12);
+    /** Campo para el monto del aporte. */
     private final JTextField txtMonto = new JTextField(12);
+    /** Etiqueta que muestra el saldo de aportes. */
     private final JLabel lblSaldo = new JLabel("Saldo: -");
 
     /**

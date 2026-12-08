@@ -9,6 +9,10 @@ import javax.swing.SwingUtilities;
  */
 public class Main {
 
+    /** Constructor privado: esta clase solo sirve para arrancar el programa. */
+    private Main() {
+    }
+
     /**
      * Abre la ventana principal.
      *
