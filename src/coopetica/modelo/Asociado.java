@@ -1,5 +1,6 @@
 package coopetica.modelo;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 /**
@@ -23,6 +24,8 @@ public class Asociado {
 
     /** Dinero que el asociado ha aportado a la cooperativa. */
     private double saldoAportes;
+    private final ArrayList<Cuenta> cuentas = new ArrayList<>();
+    
 
     /**
      * Crea un asociado nuevo.
@@ -105,6 +108,26 @@ public class Asociado {
      */
     public double getSaldoAportes() {
         return saldoAportes;
+    }
+
+    /**
+     * Devuelve una copia de la lista de cuentas, para que nadie la modifique desde afuera.
+     *
+     * @return copia de las cuentas del asociado
+     */
+    public ArrayList<Cuenta> getCuentas() {
+        return new ArrayList<>(cuentas);
+    }
+
+    /**
+     * Agrega una cuenta al asociado (agregación: la cuenta existe aparte).
+     *
+     * @param cuenta cuenta que se le abre al asociado
+     */
+    public void agregarCuenta(Cuenta cuenta) {
+        if (cuenta != null && !cuentas.contains(cuenta)) {
+            cuentas.add(cuenta);
+        }
     }
 
     /**
