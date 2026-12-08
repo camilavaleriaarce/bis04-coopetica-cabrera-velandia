@@ -5,6 +5,8 @@ import java.util.Objects;
 /**
  * Representa una sucursal de la cooperativa CoopeTica R.L.
  * Cada sucursal se identifica por un código único que no cambia.
+ *
+ * @author Camila
  */
 public class Sucursal {
 

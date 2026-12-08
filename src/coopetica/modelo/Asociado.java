@@ -7,6 +7,8 @@ import java.util.Objects;
  * Representa a un asociado de la cooperativa CoopeTica R.L.
  * Cada asociado pertenece a una sucursal y tiene un saldo de aportes.
  * Se identifica por su cédula.
+ *
+ * @author Camila
  */
 public class Asociado {
 
