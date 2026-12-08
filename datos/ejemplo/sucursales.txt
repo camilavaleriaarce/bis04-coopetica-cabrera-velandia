@@ -1,0 +1,2 @@
+S01,Central
+S02,Heredia
