@@ -3,6 +3,8 @@ import coopetica.modelo.Asociado;
 import coopetica.modelo.Prestamo;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import coopetica.datos.GestorArchivos;
+import java.io.IOException;
 
 /**
 *
@@ -33,6 +35,24 @@ public class PrestamoServicio {
         this.politica = politica;
 }
 
+/**
+*
+* Carga los préstamos desde los archivos (llamar después de cargar asociados).
+* @throws IOException si un archivo está dañado
+*/
+
+    public void cargar() throws IOException {
+        prestamos = GestorArchivos.getInstancia().cargarPrestamos(asociadoServicio.getAsociados());
+    }
+/**
+*
+* Guarda préstamos y cuotas.
+* @throws IOException si falla la escritura
+*/
+
+    public void guardar() throws IOException {
+        GestorArchivos.getInstancia().guardarPrestamos(prestamos);
+    }   
 /**
 *
 * Indica si el asociado ya tiene un préstamo activo (multiplicidad 0..1 activo).

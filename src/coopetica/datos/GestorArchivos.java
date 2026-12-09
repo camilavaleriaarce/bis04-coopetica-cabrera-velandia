@@ -8,6 +8,13 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import coopetica.modelo.Cuenta;
+import coopetica.modelo.CuentaAhorro;
+import coopetica.modelo.CuentaCorriente;
+import coopetica.modelo.Cuota;
+import coopetica.modelo.Prestamo;
+import java.time.LocalDate;
+
 /**
  * Único punto del sistema que lee y escribe los archivos de texto.
  * Aplica el patrón Singleton: solo existe un objeto GestorArchivos en todo el programa.
@@ -163,4 +170,151 @@ public class GestorArchivos {
         }
         throw new IOException("No existe la sucursal " + codigo);
     }
+
+    
+    // ===================== CUENTAS (Fabiola) =====================
+/**
+*
+* Guarda las cuentas de todos los asociados.
+* Formato: tipo(A o C),numero,cedula,saldo,extra (tasa o límite)
+* @param asociados asociados con sus cuentas
+* @throws IOException si falla la escritura
+*/
+
+    public void guardarCuentas(ArrayList<Asociado> asociados) throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(archCuentas))) {
+           for (Asociado a : asociados) {
+            for (Cuenta c : a.getCuentas()) {
+                String linea;
+                if (c instanceof CuentaAhorro) {
+                    linea = "A," + c.getNumero() + "," + c.getCedulaAsociado() + ","
+                            +c.getSaldo() + "," + ((CuentaAhorro) c).getTasaInteres();
+                }else{
+                    linea = "C," + c.getNumero() + "," + c.getCedulaAsociado() + ","
+                            + c.getSaldo() + "," + ((CuentaCorriente) c).getLimiteSobregiro();
+                }
+                bw.write(linea);
+                bw.newLine();
+            }
+        }
+    }
+} 
+            
+/**
+*
+* Lee las cuentas y se las agrega a su asociado.
+* @param asociados asociados ya cargados
+* @throws IOException si una línea está mal
+*/
+    
+    public void cargarCuentas(ArrayList<Asociado> asociados) throws IOException {
+        try (BufferedReader br = new BufferedReader(new FileReader(archCuentas))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (linea.isBlank()) {
+                    continue;
+                }
+                String[] d = linea.split(",");
+                try {
+                    double saldo = Double.parseDouble(d[3]);
+                    double extra = Double.parseDouble(d[4]);
+                    Cuenta c;
+                    if (d[0].equals("A")) {
+                        c = new CuentaAhorro(d[1], d[2], saldo, extra);
+                    } else {
+                        c = new CuentaCorriente(d[1], d[2], saldo, extra);
+                    }
+                    for (Asociado a : asociados) {
+                        if (a.getCedula().equals(d[2])) {
+                            a.agregarCuenta(c);
+                        }
+                    }
+                } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                    throw new IOException("Línea inválida en cuentas.txt: " + linea, e);
+                }
+            }
+        }
+    }
+    
+    // ===================== PRÉSTAMOS Y CUOTAS (Fabiola) =====================
+/**
+*
+* Guarda préstamos y sus cuotas en dos archivos.
+* prestamos.txt: id,cedula,monto,plazo,fechaSolicitud,estado
+* cuotas.txt: idPrestamo,numero,monto,fechaVencimiento,pagada
+* @param prestamos lista de préstamos
+* @throws IOException si falla la escritura
+*/
+    
+    public void guardarPrestamos(ArrayList<Prestamo> prestamos) throws IOException {
+        try (BufferedWriter bwP = new BufferedWriter(new FileWriter(archPrestamos));
+             BufferedWriter bwC = new BufferedWriter(new FileWriter(archCuotas))) {
+            for (Prestamo p : prestamos) {
+                bwP.write(p.getId() + "," + p.getAsociado().getCedula() + "," + p.getMonto() + ","
+                        + p.getPlazoMeses() + "," + p.getFechaSolicitud() + "," + p.getEstado());
+                bwP.newLine();
+                for (Cuota c : p.getCuotas()) {
+                    bwC.write(p.getId() + "," + c.getNumero() + "," + c.getMonto() + "," 
+                            + c.getFechaVencimiento() + "," + c.isPagada());
+                    bwC.newLine();
+                }
+            }
+        }
+    }     
+
+
+/**
+* Lee préstamos y cuotas, y conecta cada cuota con su préstamo.
+* @param asociados asociados ya cargados
+* @return lista de préstamos
+* @throws IOException si una línea está mal
+*/
+
+    public ArrayList<Prestamo> cargarPrestamos(ArrayList<Asociado> asociados) throws IOException {
+        ArrayList<Prestamo> lista = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(archPrestamos))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (linea.isBlank()) {
+                    continue;
+            }
+                
+            String[] d = linea.split(",");
+            try{
+                Asociado dueno = null;
+                for (Asociado a : asociados) {
+                    if (a.getCedula().equals(d[1])) {
+                        dueno = a;
+                    }
+                }   
+                lista.add(new Prestamo(d[0], dueno, Double.parseDouble(d[2]),
+                    Integer.parseInt(d[3]), LocalDate.parse(d[4]), d[5]));
+            } catch (RuntimeException e) {
+                throw new IOException("Línea inválida en prestamos.txt: " + linea, e);
+            }
+        }
+    }
+        try (BufferedReader br = new BufferedReader(new FileReader(archCuotas))) {
+        String linea;
+        while ((linea = br.readLine()) != null) {
+            if (linea.isBlank()) {
+                continue;
+            }
+            String[] d = linea.split(",");
+            try{
+                Cuota c = new Cuota(Integer.parseInt(d[1]), Double.parseDouble(d[2]),
+                    LocalDate.parse(d[3]), Boolean.parseBoolean(d[4]));
+                for (Prestamo p : lista) {
+                    if (p.getId().equals(d[0])) {
+                        p.agregarCuotaLeida(c);
+                    }
+                }
+            } catch (RuntimeException e) {
+                throw new IOException("Línea inválida en cuotas.txt: " + linea, e);
+            }
+        }
+    }
+    return lista;
+    }
 }
+        
