@@ -1,6 +1,8 @@
 package coopetica.presentacion;
 
 import coopetica.logica.AsociadoServicio;
+import coopetica.logica.CuentaServicio;
+import coopetica.logica.PrestamoServicio;
 import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -18,7 +20,10 @@ public class VentanaPrincipal extends JFrame {
 
     /** Servicio compartido por las ventanas de sucursales, asociados y aportes. */
     private final AsociadoServicio asociadoServicio = new AsociadoServicio();
-
+    
+    private final CuentaServicio cuentaServicio = new CuentaServicio(asociadoServicio);
+    private final PrestamoServicio prestamoServicio = new PrestamoServicio(asociadoServicio);
+    
     /** Construye la ventana y carga los datos. */
     public VentanaPrincipal() {
         setTitle("CoopeTica R.L. - Sistema de gestión");
@@ -49,7 +54,9 @@ public class VentanaPrincipal extends JFrame {
         btnAportes.addActionListener(e -> new VentanaAportes(asociadoServicio).setVisible(true));
 
         // Botones de Fabiola
-
+        btnCuentas.addActionListener(e -> new
+        VentanaCuentas(cuentaServicio).setVisible(true));
+        
         // Botones generales
         btnGuardar.addActionListener(e -> {
             if (guardarTodo()) {
@@ -68,6 +75,8 @@ public class VentanaPrincipal extends JFrame {
 
         try {
             asociadoServicio.cargar();   // 1. sucursales y asociados
+            cuentaServicio.cargar(); // 2. cuentas de cada asociado
+            prestamoServicio.cargar(); // 3. préstamos y cuotas 
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "No se pudieron leer los datos: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
@@ -85,6 +94,8 @@ public class VentanaPrincipal extends JFrame {
     private boolean guardarTodo() {
         try {
             asociadoServicio.guardar();
+            cuentaServicio.guardar();
+            prestamoServicio.guardar();
             return true;
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "No se pudo guardar: " + ex.getMessage(),
