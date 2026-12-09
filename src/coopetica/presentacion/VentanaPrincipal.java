@@ -54,8 +54,8 @@ public class VentanaPrincipal extends JFrame {
         btnAportes.addActionListener(e -> new VentanaAportes(asociadoServicio).setVisible(true));
 
         // Botones de Fabiola
-        btnCuentas.addActionListener(e -> new
-        VentanaCuentas(cuentaServicio).setVisible(true));
+        btnCuentas.addActionListener(e -> new VentanaCuentas(cuentaServicio).setVisible(true));
+        btnPrestamos.addActionListener(e -> new VentanaPrestamos(prestamoServicio).setVisible(true));
         
         // Botones generales
         btnGuardar.addActionListener(e -> {
