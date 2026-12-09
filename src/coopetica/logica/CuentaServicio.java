@@ -3,6 +3,8 @@ import coopetica.modelo.Asociado;
 import coopetica.modelo.Cuenta;
 import coopetica.modelo.CuentaAhorro;
 import coopetica.modelo.CuentaCorriente;
+import coopetica.datos.GestorArchivos;
+import java.io.IOException;
 
 /**
 *
@@ -88,4 +90,26 @@ import coopetica.modelo.CuentaCorriente;
         // Polimorfismo: la misma llamada retirar() se comporta distinto en ahorro y corriente
         return c.retirar(monto) ? "OK" : "Fondos insuficientes para este tipo de cuenta.";
     }
+   
+/**
+*
+* Carga las cuentas y se las asigna a cada asociado.
+* @throws IOException si el archivo está dañado
+*/
+
+    public void cargar() throws IOException {
+        GestorArchivos.getInstancia().cargarCuentas(asociadoServicio.getAsociados());
+        for (Asociado a : asociadoServicio.getAsociados()) {
+            consecutivo += a.getCuentas().size();
+        }
+    }
+    
+/**
+*
+* Guarda todas las cuentas.
+* @throws IOException si falla la escritura
+*/
+    public void guardar() throws IOException {
+        GestorArchivos.getInstancia().guardarCuentas(asociadoServicio.getAsociados());
+    }  
 }
