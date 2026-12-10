@@ -26,18 +26,16 @@ Sistema de escritorio en Java Swing para la cooperativa CoopeTica R.L. Centraliz
 6. Para correr las pruebas unitarias: clic derecho en el proyecto → **Test** (Alt + F6).
 
 ## Estado del proyecto
-| Módulo | Responsable | Estado |
-|---|---|---|
 | Sucursales | Camila | Completo |
 | Asociados | Camila | Completo |
 | Aportes | Camila | Completo |
-| Guardado de datos (archivos de texto) | Camila y Fabiola | Completo para sucursales y asociados; cuentas y préstamos: en proceso |
-| Cuentas | Fabiola | En proceso |
-| Préstamos | Fabiola | En proceso |
-| Cuotas | Fabiola | En proceso |
-| Reportes | Fabiola | En proceso |
+| Guardado de datos (archivos de texto) | Camila y Fabiola | Completo |
+| Cuentas | Fabiola | Completo |
+| Préstamos | Fabiola | Completo |
+| Cuotas | Fabiola | Completo |
+| Reportes | Fabiola | Completo |
 
-Pruebas unitarias: 3 pruebas JUnit de asociados y aportes, todas pasan.
+Pruebas unitarias: 7 pruebas JUnit (3 de asociados y aportes, 4 de préstamos, cuotas y políticas de interés), todas pasan.
 
 ## Documentación
 - `docs/manual-usuario.pdf`
